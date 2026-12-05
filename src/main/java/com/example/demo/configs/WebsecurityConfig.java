@@ -43,7 +43,7 @@ public class WebsecurityConfig {
                         org.springframework.security.config.http.SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/emp","/login","/auth/**").permitAll()
-                        .requestMatchers("/emp/**").authenticated()
+                        .requestMatchers("/emp/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)

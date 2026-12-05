@@ -109,7 +109,7 @@ public class AIservice {
         List<Document> documnets=vectorStore.similaritySearch(SearchRequest.builder().
                         query(userInput).
                         filterExpression("category == 'concept'").build());
-        // rag is present in similaritySearch geeting data from vectorStore and context is present in similaritySearch and userInput is present in user
+        // rag is agypresent in similaritySearch geeting data from vectorStore and context is present in similaritySearch and userInput is present in user
         String context=documnets.stream().map(Document::getText).reduce("", (a, b) -> a + "\n" + b);
         PromptTemplate promptTemplate = new PromptTemplate(s);
         //sending userInput and context to promptTemplate to get formattedPrompt
