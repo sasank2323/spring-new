@@ -5,6 +5,7 @@ import com.example.demo.Entity.Student;
 import com.example.demo.Exception.ResourceNotFound;
 import com.example.demo.Repository.StudentRepository;
 import org.modelmapper.ModelMapper;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
@@ -38,7 +39,9 @@ public class StudentService {
         student = studentRepository.save(student);
         return new ModelMapper().map(student, EmployeeDto.class);
     }
-
+    @CacheEvict(
+            cacheNames = "employeeCache",
+            key = "#emp_id")
     public EmployeeDto deleteEmployee(Long emp_id) {
         Optional<Student> studentOptional = studentRepository.findById(emp_id);
         if (studentOptional.isPresent()) {
