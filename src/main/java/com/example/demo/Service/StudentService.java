@@ -5,6 +5,8 @@ import com.example.demo.Entity.Student;
 import com.example.demo.Exception.ResourceNotFound;
 import com.example.demo.Repository.StudentRepository;
 import org.modelmapper.ModelMapper;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -18,6 +20,9 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
+    @Cacheable(
+            cacheNames = "employeeCache",
+            key = "#emp_id")
     public Optional<EmployeeDto> getStudentName(Long emp_id) {
       Optional<Student> s = studentRepository.findById(emp_id);
       if(s.isEmpty())
@@ -45,6 +50,9 @@ public class StudentService {
         }
     }
 
+    @CachePut(
+            cacheNames = "employeeCache",
+            key = "#emp_id")
     public EmployeeDto updateEmployee(Long emp_id, EmployeeDto employeeDto) {
         Optional<Student> studentOptional = studentRepository.findById(emp_id);
         if (studentOptional.isPresent()) {
